@@ -84,7 +84,6 @@
       "inherits": "windows-msvc-performance",
       "cacheVariables": {
         "SNOW_APPS_FREE_EDITION": "ON",
-        "CMAKE_MAP_IMPORTED_CONFIG_RELEASE": "RELWITHDEBINFO",
         "SNOW_APPS_BUILD_TESTS": "OFF",
         "SNOW_APPS_BUILD_BENCHMARKS": "OFF",
         "SNOW_APPS_BUILD_SNOW_SHOT_MINI": "OFF",
