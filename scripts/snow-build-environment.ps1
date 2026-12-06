@@ -471,6 +471,13 @@ function Resolve-SnowQtDir {
             $configurationTargets = Join-Path $resolved (
                 "..\Qt6Core\Qt6CoreTargets-{0}.cmake" -f $requiredConfiguration.ToLowerInvariant()
             )
+            if (-not (Test-Path -LiteralPath $configurationTargets -PathType Leaf) -and
+                $requiredConfiguration -eq "Release") {
+                # Official Qt 6.12 Windows kits ship optimized binaries as
+                # RelWithDebInfo instead of Release. Accept that kit and let the
+                # free preset map Release imports onto it.
+                $configurationTargets = Join-Path $resolved "..\Qt6Core\Qt6CoreTargets-relwithdebinfo.cmake"
+            }
             if (-not (Test-Path -LiteralPath $configurationTargets -PathType Leaf)) { continue }
         }
         if ($Preset -match '-performance$' -and
