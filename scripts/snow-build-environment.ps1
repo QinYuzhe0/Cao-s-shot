@@ -57,7 +57,7 @@ function Get-SnowWindowsTarget {
     if ($Preset) {
         $presetArchitecture = if ($Preset -match '^snow-shot-msvc-arm64-(debug|performance|release|fast)$') {
             "arm64"
-        } elseif ($Preset -in @("windows-msvc-debug", "windows-msvc-performance",
+        } elseif ($Preset -in @("windows-msvc-debug", "windows-msvc-performance", "windows-msvc-free",
                 "windows-clang-portability", "snow-shot-msvc-release", "snow-shot-msvc-fast", "snow-shot-msvc-store-release")) {
             "x64"
         } else { throw "Unsupported Windows preset: $Preset" }

@@ -79,6 +79,20 @@
       }
     },
     {
+      "name": "windows-msvc-free",
+      "displayName": "Windows MSVC Free Edition",
+      "inherits": "windows-msvc-performance",
+      "cacheVariables": {
+        "SNOW_APPS_FREE_EDITION": "ON",
+        "SNOW_APPS_BUILD_TESTS": "OFF",
+        "SNOW_APPS_BUILD_BENCHMARKS": "OFF",
+        "SNOW_APPS_BUILD_SNOW_SHOT_MINI": "OFF",
+        "SNOW_APPS_ENABLE_RELEASE_OPTIMIZATION": "OFF",
+        "CMAKE_INTERPROCEDURAL_OPTIMIZATION_RELEASE": "OFF",
+        "SNOW_APPS_PACKAGE_SNOW_SHOT": "OFF"
+      }
+    },
+    {
       "name": "windows-clang-portability",
       "displayName": "Windows Clang portability diagnostics",
       "inherits": "windows-msvc-base",
@@ -469,6 +483,14 @@
       "configuration": "Release",
       "targets": [
         "snow-all"
+      ]
+    },
+    {
+      "name": "build-windows-msvc-free",
+      "configurePreset": "windows-msvc-free",
+      "configuration": "Release",
+      "targets": [
+        "snow_shot"
       ]
     },
     {

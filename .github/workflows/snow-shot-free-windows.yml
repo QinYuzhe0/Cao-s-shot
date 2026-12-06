@@ -1,0 +1,95 @@
+name: Snow Shot Free (Windows x64)
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - slim/free-only
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: windows-2025
+    timeout-minutes: 360
+
+    env:
+      SNOW_QT_ROOT: C:\Qt
+      LIBCLANG_PATH: C:\Program Files\LLVM\bin
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          submodules: recursive
+          fetch-depth: 1
+
+      - name: Install CMake 4.2
+        uses: lukka/get-cmake@latest
+        with:
+          cmakeVersion: "4.2.3"
+
+      - name: Install Qt 6.12.0
+        uses: jurplel/install-qt-action@v4
+        with:
+          version: "6.12.0"
+          arch: win64_msvc2022_64
+          dir: C:\Qt
+          cache: true
+          setup-python: false
+
+      - name: Install Rust 1.97.1
+        uses: dtolnay/rust-toolchain@master
+        with:
+          toolchain: "1.97.1"
+          targets: x86_64-pc-windows-msvc
+          components: rustfmt, clippy
+
+      - name: Ensure libclang
+        shell: pwsh
+        run: |
+          if (-not (Test-Path -LiteralPath "$env:LIBCLANG_PATH\libclang.dll")) {
+            choco install llvm --yes --no-progress
+          }
+          if (-not (Test-Path -LiteralPath "$env:LIBCLANG_PATH\libclang.dll")) {
+            throw "libclang.dll is required for Rust bindgen."
+          }
+
+      - name: Cache vcpkg packages
+        uses: actions/cache@v4
+        with:
+          path: |
+            .tools/vcpkg/installed
+            ${{ env.LOCALAPPDATA }}\vcpkg\archives
+            ${{ env.LOCALAPPDATA }}\vcpkg\downloads
+          key: vcpkg-free-${{ runner.os }}-${{ hashFiles('vcpkg.json', 'vcpkg-configuration.json', 'cmake/vcpkg-overlay-ports/**') }}
+          restore-keys: |
+            vcpkg-free-${{ runner.os }}-
+
+      - name: Bootstrap dependencies
+        shell: pwsh
+        run: ./scripts/bootstrap.ps1 -Preset windows-msvc-free -VcpkgVariants Dynamic
+
+      - name: Configure
+        shell: pwsh
+        run: cmake --preset windows-msvc-free
+
+      - name: Build Snow Shot
+        shell: pwsh
+        run: cmake --build --preset build-windows-msvc-free --parallel
+
+      - name: Stage portable build
+        shell: pwsh
+        run: cmake --install build/windows-msvc-free --config Release --prefix dist
+
+      - name: Package artifact
+        shell: pwsh
+        run: Compress-Archive -Path dist/* -DestinationPath snow-shot-free-windows-x64.zip -Force
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: snow-shot-free-windows-x64
+          path: snow-shot-free-windows-x64.zip
+          retention-days: 14
