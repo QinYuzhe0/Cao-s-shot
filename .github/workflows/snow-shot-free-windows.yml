@@ -55,7 +55,7 @@ jobs:
           $dest = 'C:\Qt\6.12.0\msvc2022_64'
           New-Item -ItemType Directory -Force -Path $dest | Out-Null
 
-          foreach ($archive in @('qtbase', 'qtsvg', 'qttools')) {
+          foreach ($archive in @('qtbase', 'qtsvg', 'qttools', 'qtdeclarative')) {
             $name = "$prefix$archive-Windows-Windows_11_24H2-MSVC2022-Windows-Windows_11_24H2-X86_64.7z"
             $file = Join-Path $env:RUNNER_TEMP $name
             Write-Host "Downloading $name"
