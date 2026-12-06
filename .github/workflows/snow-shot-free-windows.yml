@@ -35,7 +35,7 @@ jobs:
         uses: actions/cache@v4
         with:
           path: C:\Qt\6.12.0\msvc2022_64
-          key: qt-6.12.0-msvc2022_64-v4
+          key: qt-6.12.0-msvc2022_64-v5
 
       - name: Install Qt 6.12.0
         if: steps.qt-cache.outputs.cache-hit != 'true'
@@ -55,7 +55,7 @@ jobs:
           $dest = 'C:\Qt\6.12.0\msvc2022_64'
           New-Item -ItemType Directory -Force -Path $dest | Out-Null
 
-          foreach ($archive in @('qtbase', 'qtsvg', 'qttools', 'qtdeclarative')) {
+          foreach ($archive in @('qtbase', 'qtsvg', 'qttools', 'qtdeclarative', 'qttranslations')) {
             $name = "$prefix$archive-Windows-Windows_11_24H2-MSVC2022-Windows-Windows_11_24H2-X86_64.7z"
             $file = Join-Path $env:RUNNER_TEMP $name
             Write-Host "Downloading $name"
