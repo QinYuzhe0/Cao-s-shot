@@ -3422,19 +3422,6 @@ SettingsItemDefinition clearPinnedHistoryItem() {
     };
 }
 
-#if !SNOW_SHOT_EDITION_MINI
-SettingsItemDefinition cloudSettingsSyncItem() {
-    return {
-        QStringLiteral("storage.cloud-settings-sync"),
-        settingsText(QT_TRANSLATE_NOOP("SettingsCatalog", "Cloud settings sync")),
-        settingsText(QT_TRANSLATE_NOOP(
-            "SettingsCatalog", "Share preferences across devices signed in to the same account")),
-        {},
-        {},
-        SettingsCustomDefinition{SettingsCustomRenderer::CloudSettingsSync}};
-}
-#endif
-
 SettingsItemDefinition storageStatusItem() {
     return {
         QStringLiteral("storage.status"),
@@ -5303,9 +5290,6 @@ constexpr CatalogItemFactory catalogPageFilesHistorySectionPinnedHistoryItems[] 
 };
 
 constexpr CatalogItemFactory catalogPageFilesHistorySectionStorageStatusItems[] = {
-#if !SNOW_SHOT_EDITION_MINI
-    {cloudSettingsSyncItem},
-#endif
     {exportConfigurationItem}, {importConfigurationItem}, {storageStatusItem},
     {exportLogsItem},          {clearRecordingTempItem},
 };
@@ -5590,17 +5574,6 @@ constexpr CatalogPageRecord catalogPages[] = {
         .aliases = catalogPageGeneralAliases,
     },
     {
-        .id = u"account",
-        .route = u"/settings/account",
-        .title = settingsText(QT_TRANSLATE_NOOP("SettingsCatalog", "Account")),
-        .description = settingsText(
-            QT_TRANSLATE_NOOP("SettingsCatalog", "Membership, credits and transactions")),
-        .sections = {},
-        .kind = SettingsPageKind::Account,
-        .links = {},
-        .aliases = {},
-    },
-    {
         .id = u"general-appearance",
         .route = u"/settings/general-appearance",
         .title = settingsText(QT_TRANSLATE_NOOP("SettingsCatalog", "Appearance")),
@@ -5873,8 +5846,6 @@ QVector<SettingsNavigationNode> builtInNavigation() {
     settingsGroup.pages = {
         {QStringLiteral("nav.general"), QStringLiteral("general"),
          []() { return outlined_icons::Setting(); }},
-        {QStringLiteral("nav.account"), QStringLiteral("account"),
-         []() { return outlined_icons::User(); }},
         {QStringLiteral("nav.general-appearance"), QStringLiteral("general-appearance"),
          []() { return outlined_icons::Control(); }},
         {QStringLiteral("nav.screenshots"), QStringLiteral("screenshots"),
@@ -5974,8 +5945,7 @@ SettingsCatalog::SettingsCatalog(QVector<SettingsPageDefinition> pages,
                   !app::edition::textTranslation || !app::edition::apiConfiguration ||
                   !app::edition::extendedFeatures) {
         const auto pageAvailable = [](const QString& id) {
-            return (!app::edition::isMini || id != QStringLiteral("account")) &&
-                   (app::edition::textTranslation || id != QStringLiteral("translation")) &&
+            return (app::edition::textTranslation || id != QStringLiteral("translation")) &&
                    (app::edition::apiConfiguration || id != QStringLiteral("api-configuration")) &&
                    (app::edition::extendedFeatures || id != QStringLiteral("extended-features"));
         };
@@ -7494,7 +7464,6 @@ QStringList SettingsCatalog::validationErrors() const {
                     case SettingsCustomRenderer::PermissionInputMonitoring:
                     case SettingsCustomRenderer::PermissionMicrophone:
                     case SettingsCustomRenderer::McpStatus:
-                    case SettingsCustomRenderer::CloudSettingsSync:
                     case SettingsCustomRenderer::StorageStatus:
                         rendererSupported = true;
                         break;

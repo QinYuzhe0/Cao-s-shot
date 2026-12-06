@@ -829,10 +829,6 @@ target_link_libraries(snow_shot_storage PUBLIC
 )
 
 add_library(snow_shot_translation STATIC
-    include/snow_shot/app/accountsessionservice.h
-    src/app/accountsessionservice.cpp
-    include/snow_shot/storage/accountsecretstore.h
-    src/storage/accountsecretstore.cpp
     include/snow_shot/translation/freetranslation.h
     include/snow_shot/translation/translationservice.h
     include/snow_shot/translation/translationlanguages.h
@@ -851,28 +847,6 @@ add_library(snow_shot_translation STATIC
     include/snow_shot/presentation/translationpagecontroller.h
     src/presentation/services/translationpagecontroller.cpp
 )
-if(WIN32)
-    target_link_libraries(snow_shot_translation PRIVATE crypt32)
-elseif(APPLE)
-    target_sources(snow_shot_translation PRIVATE src/platform/macos/accountsecretstore.mm)
-    target_compile_options(snow_shot_translation PRIVATE $<$<COMPILE_LANGUAGE:OBJCXX>:-fobjc-arc>)
-    target_link_libraries(snow_shot_translation PRIVATE
-        "-framework Security" "-framework Foundation" "-framework LocalAuthentication")
-    if(SNOW_SHOT_BUILD_TESTS)
-        add_executable(snow-shot-macos-account-secret-store-tests
-            tests/macos_account_secret_store_tests.mm
-            src/storage/accountsecretstore.cpp
-            src/platform/macos/accountsecretstore.mm)
-        target_include_directories(snow-shot-macos-account-secret-store-tests PRIVATE include)
-        target_compile_options(snow-shot-macos-account-secret-store-tests PRIVATE
-            $<$<COMPILE_LANGUAGE:OBJCXX>:-fobjc-arc>)
-        target_link_libraries(snow-shot-macos-account-secret-store-tests PRIVATE Qt6::Core
-            "-framework Security" "-framework Foundation" "-framework LocalAuthentication")
-        add_test(NAME snow-shot-macos-account-secret-store-tests
-            COMMAND snow-shot-macos-account-secret-store-tests)
-        set_tests_properties(snow-shot-macos-account-secret-store-tests PROPERTIES LABELS "unit;macos")
-    endif()
-endif()
 snow_enable_unity_build(snow_shot_translation)
 target_include_directories(snow_shot_translation PUBLIC "${CMAKE_CURRENT_SOURCE_DIR}/include")
 target_link_libraries(snow_shot_translation PUBLIC snow_shot_storage Qt6::Network
@@ -881,14 +855,6 @@ target_compile_definitions(snow_shot_translation PRIVATE
     SNOW_SHOT_API_BASE_URL=\"${SNOW_SHOT_API_BASE_URL}\"
     SNOW_SHOT_FREE_TRANSLATION_API_BASE_URL=\"${SNOW_SHOT_FREE_TRANSLATION_API_BASE_URL}\"
 )
-
-add_library(snow_shot_cloud_settings_sync STATIC
-    include/snow_shot/app/cloudsettingssyncservice.h
-    src/app/cloudsettingslayout_p.h
-    src/app/cloudsettingssyncservice.cpp
-)
-target_include_directories(snow_shot_cloud_settings_sync PUBLIC "${CMAKE_CURRENT_SOURCE_DIR}/include")
-target_link_libraries(snow_shot_cloud_settings_sync PUBLIC snow_shot_translation)
 
 add_library(snow_shot_window_shortcuts STATIC
     include/snow_shot/presentation/mousereleaseactioncontroller.h
@@ -964,8 +930,6 @@ set(SNOW_RADIAL_MENU_RENDER_SOURCES
     src/presentation/radialmenu/radialmenurenderer.cpp)
 
 set(SNOW_SHOT_SETTINGS_SOURCES
-    include/snow_shot/presentation/components/accountpagewidget.h
-    src/presentation/components/accountpagewidget.cpp
     include/snow_shot/presentation/websiteurl.h
     src/presentation/services/websiteurl.cpp
     src/presentation/services/pinnedtextstylecapture.cpp
@@ -2325,7 +2289,6 @@ if(WIN32)
     )
 endif()
 target_link_libraries(snow_shot PRIVATE
-    snow_shot_cloud_settings_sync
     snow_shot_export_naming
     snow_shot_collage
     snow_shot_image_split
@@ -3663,12 +3626,6 @@ if(SNOW_SHOT_BUILD_TESTS)
         COMMAND snow-shot-settings-page-loading-tests --shutter-sound-only)
     add_test(NAME snow-shot-settings-select-tests
         COMMAND snow-shot-settings-page-loading-tests --selects-only)
-    add_test(NAME snow-shot-cloud-settings-sync-ui-tests
-        COMMAND snow-shot-settings-page-loading-tests --cloud-settings-sync-only)
-    set_tests_properties(snow-shot-cloud-settings-sync-ui-tests PROPERTIES
-        LABELS "unit" TIMEOUT 60
-        ENVIRONMENT "${_SNOW_SHOT_OFFSCREEN_QPA_ENVIRONMENT}"
-        ENVIRONMENT_MODIFICATION "PATH=path_list_prepend:$<TARGET_FILE_DIR:Qt6::Core>")
     add_test(NAME snow-shot-pinned-text-color-settings-tests
         COMMAND snow-shot-settings-page-loading-tests --pinned-text-colors-only)
     add_test(NAME snow-shot-silent-execution-settings-tests
@@ -10383,44 +10340,7 @@ if(SNOW_SHOT_BUILD_TESTS)
             snow_shot_image_codec)
     endif()
 
-    add_executable(snow-shot-account-tests tests/account_tests.cpp
-        src/presentation/services/screenshotclipboardservice.cpp)
-    target_link_libraries(snow-shot-account-tests PRIVATE snow_shot_settings Qt6::Network)
-    if(WIN32)
-        target_link_libraries(snow-shot-account-tests PRIVATE PkgConfig::SNOW_SHOT_FFMPEG)
-    endif()
-    snow_shot_add_translations(snow-shot-account-tests)
-    snow_shot_import_offscreen_platform(snow-shot-account-tests)
-    if(QT_FEATURE_static)
-        qt_import_plugins(snow-shot-account-tests EXCLUDE Qt6::QJpegPlugin)
-    endif()
-    add_test(NAME snow-shot-account-tests COMMAND snow-shot-account-tests -platform offscreen)
-    add_test(NAME snow-shot-account-website-links-tests
-        COMMAND snow-shot-account-tests -platform offscreen --website-links-only)
-    add_test(NAME snow-shot-account-cancellation-tests
-        COMMAND snow-shot-account-tests -platform offscreen --top-up-cancellation-only)
-    set_tests_properties(snow-shot-account-tests snow-shot-account-website-links-tests
-        snow-shot-account-cancellation-tests
-        PROPERTIES LABELS "unit"
-        ENVIRONMENT "${_SNOW_SHOT_OFFSCREEN_QPA_ENVIRONMENT}")
-    set_tests_properties(snow-shot-account-tests PROPERTIES TIMEOUT 90)
-    set_tests_properties(snow-shot-account-cancellation-tests PROPERTIES TIMEOUT 45)
 
-    add_executable(snow-shot-cloud-settings-sync-tests
-        tests/cloud_settings_sync_tests.cpp tests/cloud_settings_layout_tests.cpp)
-    target_link_libraries(snow-shot-cloud-settings-sync-tests PRIVATE
-        snow_shot_cloud_settings_sync Qt6::Gui)
-    snow_shot_import_offscreen_platform(snow-shot-cloud-settings-sync-tests)
-    add_test(NAME snow-shot-cloud-settings-sync-tests
-        COMMAND snow-shot-cloud-settings-sync-tests -platform offscreen)
-    set_tests_properties(snow-shot-cloud-settings-sync-tests PROPERTIES LABELS unit TIMEOUT 45
-        ENVIRONMENT "${_SNOW_SHOT_OFFSCREEN_QPA_ENVIRONMENT}")
-    if(WIN32)
-        add_test(NAME snow-shot-cloud-settings-sync-explorer-upgrade-tests
-            COMMAND snow-shot-cloud-settings-sync-tests -platform offscreen --explorer-upgrade)
-        set_tests_properties(snow-shot-cloud-settings-sync-explorer-upgrade-tests PROPERTIES
-            LABELS unit TIMEOUT 45 ENVIRONMENT "${_SNOW_SHOT_OFFSCREEN_QPA_ENVIRONMENT}")
-    endif()
 
     add_executable(snow-shot-api-client-tests
         tests/snowshot_api_client_tests.cpp
