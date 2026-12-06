@@ -1,4 +1,4 @@
-# Snow Shot Free
+# Cao's Shot
 
 Modified from [mg-chao/snow-shot](https://github.com/mg-chao/snow-shot).
 
