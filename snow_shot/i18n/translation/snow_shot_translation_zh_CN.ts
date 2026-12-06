@@ -264,10 +264,6 @@
     <context>
         <name>snow_shot::translation::TranslationService</name>
         <message>
-            <source>Fast Translation</source>
-            <translation>快速翻译</translation>
-        </message>
-        <message>
             <source>Free translation</source>
             <translation>免费翻译</translation>
         </message>

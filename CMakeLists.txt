@@ -101,6 +101,8 @@ option(SNOW_APPS_STRICT_COMPILE "Enable strict warnings for all projects." ON)
 option(SNOW_APPS_ENABLE_CLANG_TIDY "Run clang-tidy while compiling C++ targets." OFF)
 option(SNOW_APPS_RELEASE_STATIC "Prefer static libraries and the static MSVC runtime." OFF)
 option(SNOW_APPS_QT_STATIC "Link the release executable against a static Qt build." OFF)
+option(SNOW_APPS_FREE_EDITION
+    "Exclude account-bound AI conversions and build a free-API-only Snow Shot." OFF)
 option(SNOW_APPS_PACKAGE_SNOW_SHOT "Configure the Snow Shot platform package." OFF)
 option(
     SNOW_APPS_ENABLE_RELEASE_OPTIMIZATION
@@ -139,6 +141,17 @@ set(SNOW_RUST_CARGO_TARGET_DIR
     "Cargo target directory for the active CMake build tree.")
 set(SNOW_RUST_RELEASE_PROFILE "release" CACHE STRING
     "Cargo profile used for non-Debug Rust builds.")
+
+if(SNOW_APPS_FREE_EDITION)
+    # These features depend on the official paid model service. Keep local OCR,
+    # free translation, custom API providers and user-owned storage intact.
+    add_compile_definitions(
+        SNOW_SHOT_ENABLE_DOCUMENT_RECOGNITION=0
+        SNOW_SHOT_ENABLE_TABLE_RECOGNITION=0
+        SNOW_SHOT_ENABLE_IMAGE_CONVERSION=0
+        SNOW_SHOT_ENABLE_LATEX_RECOGNITION=0
+    )
+endif()
 
 snow_workspace_configure_paths()
 # Resolve imported metadata before configuring codecs, CRT linkage, or creating

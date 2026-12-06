@@ -47,12 +47,7 @@ const ExportTaskRow* cloudSettingTaskRow(const QString& key) {
 }
 
 QString builtInCloudTranslationId(const QString& id) {
-    if (id == QStringLiteral("qwen3.8-flash") || id == QStringLiteral("qwen-mt-flash"))
-        return QStringLiteral("ai-model");
-    if (id == QStringLiteral("ai-model") || id == QStringLiteral("free-translation") ||
-        id == QStringLiteral("fast-translation"))
-        return id;
-    return {};
+    return id == QStringLiteral("free-translation") ? id : QString();
 }
 
 bool layoutIds(const QString& key, const QJsonValue& raw, QSet<QString>& ids) {

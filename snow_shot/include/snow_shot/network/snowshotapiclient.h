@@ -165,7 +165,6 @@ class SnowShotApiClient final : public QObject {
     using TranslationCompletion = std::function<void(SnowShotTranslationResult)>;
     // Reports when a streamed reasoning phase starts or ends.
     using ReasoningProgress = std::function<void(bool)>;
-    using BatchTranslationCompletion = std::function<void(SnowShotTranslationResult, QStringList)>;
 
     enum class ChatModelsCachePolicy { UseCached, Refresh };
 
@@ -217,12 +216,6 @@ class SnowShotApiClient final : public QObject {
     [[nodiscard]] RequestToken
     ensureChatModels(const QString& locale, QObject* receiver, ChatModelsCompletion completion,
                      ChatModelsCachePolicy cachePolicy = ChatModelsCachePolicy::UseCached);
-    [[nodiscard]] RequestToken
-    fetchFastTranslationAvailability(QObject* receiver,
-                                     std::function<void(std::optional<bool>)> completion);
-    [[nodiscard]] RequestToken translateFastBatch(const QStringList& texts, const QString& source,
-                                                  const QString& target, QObject* receiver,
-                                                  BatchTranslationCompletion completion);
     struct FreeTranslationJob;
     // A job groups related Free Translation streams for model health tracking.
     [[nodiscard]] static std::shared_ptr<FreeTranslationJob> createFreeTranslationJob();
@@ -283,10 +276,6 @@ class SnowShotApiClient final : public QObject {
     void finish(RequestToken token, SnowShotTableResult result);
     void finishChatModels(RequestToken token, SnowShotChatModelsResult result);
     void finishTranslation(RequestToken token, SnowShotTranslationResult result);
-    RequestToken requestTranslationJson(const QString& path, const QByteArray& body,
-                                        QObject* receiver,
-                                        std::function<bool(const QJsonValue&)> decode,
-                                        TranslationCompletion completion);
     bool finishExpiredImageRequest(RequestToken token);
     void submitChatStream(RequestToken token, QByteArray body);
     void pumpCustomChatStreams();
