@@ -24,12 +24,20 @@
   </p>
 </div>
 
+> **This is a personal Free Edition fork of Snow Shot.**
+> The account/credits system, cloud settings sync and the official paid AI
+> models have been removed. Kept: screenshots, annotation, pinning, recording,
+> local OCR, QR codes, the free Bilibili translation API, custom API providers
+> and your own S3 upload. Build it with the `windows-msvc-free` preset; CI is in
+> [`.github/workflows/snow-shot-free-windows.yml`](.github/workflows/snow-shot-free-windows.yml).
+> Upstream: <https://github.com/mg-chao/snow-shot> · License: GPL-3.0-or-later.
+
 ## ✨ Features
 
 - 📸 **Capture what matters.** Select a region, capture the focused window or current monitor, set a delay, or take a scrolling screenshot.
 - ✏️ **Make your point.** Add arrows, shapes, text, numbered steps, highlights, blur, and more. Edit existing images with the same drawing tools.
 - 📌 **Keep references close.** Pin images and clipboard content above other windows, then organize and restore your pins.
-- 🔎 **Turn pixels into text.** Extract text with local OCR and read QR codes. Optional online services add translation, table recognition, and AI conversion.
+- 🔎 **Turn pixels into text.** Extract text with local OCR and read QR codes. Translation uses the free Bilibili service or an API provider you configure yourself.
 - 🎬 **Show how it works.** Record your screen, include system or microphone audio, and export video or GIF, APNG, and WebP animations.
 - 🧩 **Finish the picture.** Stitch images, split them into pieces, or sketch on a full-screen canvas.
 - 🎨 **Make it yours.** Customize shortcuts, toolbars, themes, and export preferences. Use the interface in English, Simplified Chinese, or Traditional Chinese.
@@ -43,8 +51,9 @@
 [![Scoop](https://img.shields.io/badge/Scoop-2E8B57?style=flat-square)](docs/snow-shot-releases.md#scoop)
 [![Homebrew](https://img.shields.io/badge/Homebrew-B88718?style=flat-square&logo=homebrew&logoColor=white)](docs-macos-build.md#homebrew-installation)
 
-Get Snow Shot from [GitHub Releases](https://github.com/mg-chao/snow-shot/releases).
-Choose a package for your operating system and processor.
+This fork does not publish its own installers. Build it from source with the
+`windows-msvc-free` preset, or download the artifact produced by the
+**Snow Shot Free (Windows x64)** workflow under **Actions**.
 
 | Platform                              | Installation options |
 | ------------------------------------- | -------------------- |

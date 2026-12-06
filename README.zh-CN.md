@@ -23,12 +23,18 @@
   </p>
 </div>
 
+> **这是 Snow Shot 的个人 Free Edition 精简分支。**
+> 已移除账号/积分系统、云设置同步和官方付费 AI 模型；保留截图、标注、贴图、录屏、本地 OCR、二维码、B 站免费翻译接口、自定义 API 和自建 S3 上传。
+> 使用 `windows-msvc-free` 预设构建，CI 见
+> [`.github/workflows/snow-shot-free-windows.yml`](.github/workflows/snow-shot-free-windows.yml)。
+> 原项目：<https://github.com/mg-chao/snow-shot> · 许可证：GPL-3.0-or-later。
+
 ## ✨ 特性
 
 - 📸 **截下想要的画面。** 区域截图、焦点窗口、当前显示器、延时截图与滚动长截图，适配不同场景。
 - ✏️ **把重点讲清楚。** 箭头、形状、文字、序号、高亮、模糊等标注工具，也能用来编辑已有图片。
 - 📌 **让参考资料留在眼前。** 将图片和剪贴板内容固定在其他窗口上方，随时整理、恢复贴图。
-- 🔎 **把图片变成文字。** 本地 OCR 提取文本、识别二维码；还可选用在线服务进行翻译、表格识别和 AI 转换。
+- 🔎 **把图片变成文字。** 本地 OCR 提取文本、识别二维码；翻译走 B 站免费接口或你自备的 API。
 - 🎬 **把操作过程录下来。** 录制屏幕，按需加入系统音频或麦克风，导出视频或 GIF、APNG、WebP 动图。
 - 🧩 **继续处理你的图片。** 拼接多张图片、分割图像，或用全屏画布随手讲解。
 - 🎨 **调整成顺手的样子。** 自定义快捷键、工具栏、主题与导出选项，支持简体中文、繁體中文和 English 界面。
@@ -42,7 +48,7 @@
 [![Scoop](https://img.shields.io/badge/Scoop-2E8B57?style=flat-square)](docs/snow-shot-releases.md#scoop)
 [![Homebrew](https://img.shields.io/badge/Homebrew-B88718?style=flat-square&logo=homebrew&logoColor=white)](docs-macos-build.md#homebrew-installation)
 
-前往 [GitHub Releases](https://github.com/mg-chao/snow-shot/releases)，选择与你的系统和处理器匹配的安装包。
+本分支不发布自己的安装包。请使用 `windows-msvc-free` 预设从源码构建，或在 **Actions** 中下载 **Snow Shot Free (Windows x64)** 工作流产出的构建产物。
 
 | 平台                                  | 安装方式                                                |
 | ------------------------------------- | ------------------------------------------------------- |
