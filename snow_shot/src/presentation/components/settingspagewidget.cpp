@@ -101,7 +101,6 @@ permissionForRenderer(settings::SettingsCustomRenderer renderer) {
     case Renderer::TextTranslationConfigurations:
     case Renderer::CustomAiModels:
     case Renderer::McpStatus:
-    case Renderer::CloudSettingsSync:
     case Renderer::StorageStatus:
     case Renderer::DrawingToolbarEditor:
     case Renderer::ScreenshotToolbarEditor:
